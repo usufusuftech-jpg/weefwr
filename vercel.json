@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "functions": {
+    "server/index.js": {
+      "memory": 1024,
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "server/index.js" },
+    { "source": "/socket.io/(.*)", "destination": "server/index.js" },
+    { "source": "/(.*)", "destination": "server/index.js" }
+  ],
+  "crons": [
+    { "path": "/api/cleanup", "schedule": "0 * * * *" }
+  ],
+  "regions": ["iad1"]
+}

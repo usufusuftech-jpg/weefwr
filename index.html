@@ -1,0 +1,68 @@
+export interface User {
+  uid: string;
+  name: string;
+  email: string;
+  picture?: string | null;
+  role: "user" | "admin";
+  status: "active" | "banned" | "offline";
+  joinedAt?: number;
+  lastActiveAt?: number;
+}
+
+export interface Room {
+  id: string;
+  name: string;
+  ownerId: string;
+  users: string[];
+  createdAt: number;
+  locked: boolean;
+  isPrivate: boolean;
+  hasKey?: boolean;
+}
+
+export interface TextMessage {
+  id: string;
+  senderId: string;
+  senderName: string;
+  senderPicture?: string | null;
+  type: "text";
+  text: string;
+  timestamp: number;
+}
+
+export interface EmojiMessage {
+  id: string;
+  senderId: string;
+  senderName: string;
+  senderPicture?: string | null;
+  type: "emoji";
+  emoji: string;
+  timestamp: number;
+}
+
+export interface GifMessage {
+  id: string;
+  senderId: string;
+  senderName: string;
+  senderPicture?: string | null;
+  type: "gif";
+  gifUrl: string;
+  timestamp: number;
+}
+
+export type Message = TextMessage | EmojiMessage | GifMessage;
+
+export interface AdminSession {
+  username: string;
+  role: string;
+}
+
+export interface SystemStats {
+  users: number;
+  rooms: number;
+  sessions: number;
+  messages: number;
+  adminSessions: number;
+  uptime: number;
+  memory: Record<string, number>;
+}

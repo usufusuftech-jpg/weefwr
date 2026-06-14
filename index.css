@@ -1,0 +1,63 @@
+import { GoogleLogin } from "@react-oauth/google";
+import { MessageCircle, Shield, Lock, Zap } from "lucide-react";
+
+interface LoginProps {
+  onGoogleSuccess: (credentialResponse: any) => void;
+  onAdminClick: () => void;
+}
+
+export function Login({ onGoogleSuccess, onAdminClick }: LoginProps) {
+  return (
+    <div className="min-h-full flex flex-col items-center justify-center px-4 relative overflow-hidden">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(0,210,106,0.08),_transparent_60%)]" />
+      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#00d26a] to-transparent opacity-60" />
+
+      <div className="z-10 w-full max-w-md bg-[#121212] border border-[#27272a] rounded-2xl p-8 shadow-2xl">
+        <div className="flex items-center justify-center mb-6">
+          <div className="w-16 h-16 rounded-2xl bg-[#00d26a]/10 border border-[#00d26a]/30 flex items-center justify-center">
+            <MessageCircle className="w-9 h-9 text-[#00d26a]" />
+          </div>
+        </div>
+
+        <h1 className="text-3xl font-bold text-center mb-2 tracking-tight">ConnectChat</h1>
+        <p className="text-[#9ca3af] text-center mb-8">Private real-time rooms. No database. Pure speed.</p>
+
+        <div className="space-y-4 mb-8">
+          <div className="flex items-center gap-3 text-sm text-[#9ca3af]">
+            <Lock className="w-4 h-4 text-[#00d26a]" />
+            <span>Key-protected private rooms</span>
+          </div>
+          <div className="flex items-center gap-3 text-sm text-[#9ca3af]">
+            <Zap className="w-4 h-4 text-[#00d26a]" />
+            <span>Real-time text, emoji & GIFs</span>
+          </div>
+          <div className="flex items-center gap-3 text-sm text-[#9ca3af]">
+            <Shield className="w-4 h-4 text-[#00d26a]" />
+            <span>Google OAuth secure login</span>
+          </div>
+        </div>
+
+        <div className="flex justify-center mb-6">
+          <GoogleLogin
+            onSuccess={onGoogleSuccess}
+            onError={() => alert("Google login failed")}
+            shape="pill"
+            size="large"
+            text="continue_with"
+          />
+        </div>
+
+        <div className="border-t border-[#27272a] pt-6 flex items-center justify-between">
+          <span className="text-xs text-[#9ca3af]">Creator: ABUUSUF5758</span>
+          <button
+            onClick={onAdminClick}
+            className="text-xs flex items-center gap-1.5 text-[#9ca3af] hover:text-[#00d26a] transition-colors"
+          >
+            <Shield className="w-3.5 h-3.5" />
+            Admin Access
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
